@@ -1,5 +1,3 @@
-# Team Conventions
-
 ## Title Naming Convention
 
 Infinitive verb + specific object + context in parentheses (if applicable).
