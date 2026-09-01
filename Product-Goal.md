@@ -1,5 +1,3 @@
-# Product Goal
-
 ## Product Goal
 
 To develop an intelligent agent that enables residents of the municipality of Marinilla and municipal officials to easily and efficiently access information available in the SIGEM regulatory system, providing an inclusive experience for all types of users, regardless of their level of technological literacy.
