@@ -1,16 +1,16 @@
-# Asistente Conversacional SIGEM — Wiki del proyecto
+# SIGEM Conversational Assistant — Project Wiki
 
 **Product Goal:**
-Desarrollar un agente inteligente que facilite a los habitantes del municipio de Marinilla y funcionarios de la alcaldía el acceso sencillo y eficiente a la información disponible en el sistema de normativas SIGEM, brindando una experiencia inclusiva para todo tipo de usuarios, independientemente de su nivel de conocimiento tecnológico.
+To develop an intelligent agent that enables residents of the municipality of Marinilla and municipal government staff to easily and efficiently access information available in the SIGEM regulatory system, providing an inclusive experience for all types of users, regardless of their level of technical expertise.
 
-Este Wiki documenta el contexto, las decisiones técnicas y las convenciones del equipo. El backlog completo (épicas, historias, tasks) vive en el [Project de GitHub](https://github.com/users/Miguel-Machado85/projects/3/views/1)(#) — este Wiki no lo duplica, solo lo referencia.
+This Wiki documents the context, technical decisions, and team conventions. The complete backlog (epics, stories, tasks) resides in the [GitHub Project](https://github.com/users/Miguel-Machado85/projects/3/views/1)(#) — this Wiki does not duplicate it, but merely references it.
 
-## Navegación
+## Navigation
 
-- [[Objetivo del producto]]
-- [[Alcance]]
-- [[Épicas]]
-- [[Arquitectura técnica]]
-- [[Perfiles de caracterización]]
-- [[Convenciones del equipo]]
-- [[Preguntas abiertas]]
+- [[Product Goal]]
+- [[Scope]]
+- [[Epics]]
+- [[Technical Architecture]]
+- [[User Profiles]]
+- [[Team Conventions]]
+- [[Open Questions]]
