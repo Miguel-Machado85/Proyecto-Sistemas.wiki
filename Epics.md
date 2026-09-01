@@ -1,5 +1,4 @@
 <html><body>
-<!--StartFragment--><html><head></head><body><h1>Epics</h1>
 <p>Full details (stories, acceptance criteria, priority, story points, and tasks) reside in the GitHub Project, not here, to avoid maintaining the same information in two places.</p>
 <ul>
 <li>View all epics: filter by <code>Type = Epic</code> in the Project.</li>
