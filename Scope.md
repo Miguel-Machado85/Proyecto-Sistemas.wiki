@@ -1,5 +1,3 @@
-# Scope
-
 ## Assumptions
 
 - SIGEM content (PDFs/images) is the **single source of truth** for the agent's responses; the model must not answer using knowledge external to that repository.
