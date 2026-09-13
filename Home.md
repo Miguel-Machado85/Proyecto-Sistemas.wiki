@@ -18,15 +18,15 @@ This Wiki documents the context, technical decisions, and team conventions. The 
 
 ---
 <html><body>
-<!--StartFragment--><html><head></head><body><h1>Arquitectura técnica</h1>
-<h2>Resumen</h2>
-<p>El sistema tiene 3 piezas que corren en contenedores Docker separados, orquestados con <code>docker-compose.yml</code> en la raíz del repo: un <strong>frontend</strong> estático, un <strong>backend</strong> que expone el agente, y tiene el modelo de Ollama local como servicio interno, y una <strong>base de datos</strong> de postgres para guardar el thread_id de cada persona, sus mensajes y URLs de un bucket s3 si se usó audio. Además, al ser un RAG, tenemos una <strong>base vectorial</strong> (Chroma).</p>
+<!--StartFragment--><html><head></head><body><h1>Technical Arquitecture</h1>
+<h2>Summary</h2>
+<p>The system consists of three components running in separate Docker containers, orchestrated via a <code>docker-compose.yml</code> file at the repository root: a static <strong>frontend</strong>; a <strong>backend</strong> that exposes the agent and runs the local Ollama model as an internal service; and a PostgreSQL <strong>database</strong> to store each user's <code>thread_id</code> and messages, as well as S3 bucket URLs if audio was used. Additionally, since it is a RAG system, we include a <strong>vector database</strong> (Chroma).</p>
 <pre><code>Proyecto-Sistemas/
 ├── backend/
-│   ├── agente_sigem/       (paquete Python — ver abajo)
+│   ├── agente_sigem/       (Python packet — view below)
 │   ├── main.py
 │   ├── pyproject.toml / uv.lock
-│   ├── .env                (no se sube a git)
+│   ├── .env                (doesn't get pushed to the repo)
 │   ├── .gitignore
 │   └── Dockerfile
 ├── frontend/
@@ -37,55 +37,54 @@ This Wiki documents the context, technical decisions, and team conventions. The 
 </code></pre>
 <h2>Frontend</h2>
 <ul>
-<li><strong>Sin framework</strong> (React/Vue/Angular descartados a propósito) — HTML, CSS y JavaScript plano, para mantener control total sobre el diseño (basado en el estilo de gov.co) y no sumarle una curva de aprendizaje extra al equipo.</li>
-<li><strong><code>index.html</code></strong> contiene: el menú principal (header gov.co + escudo de la Alcaldía de Marinilla), el cuestionario de caracterización (US-02), el área de chat con scroll y el campo de pregunta con botón de micrófono. Con el botón de micrófono, se implementó una captura de audio que se envía como endpoint al backend.</li>
-<li><strong>Caracterización (US-02):</strong> flujo de preguntas en JavaScript que calcula un perfil (P0 a P3) y lo guarda en <code>localStorage</code>. El chat permanece oculto hasta que el usuario completa el cuestionario o lo omite explícitamente.</li>
-<li><strong>Chat:</strong> cada mensaje del usuario y del agente se agrega como una burbuja al contenedor <code>#chat-messages</code> (con scroll automático al último mensaje). Valida que la pregunta no esté vacía antes de enviarla.</li>
-<li><strong>Conexión al backend:</strong> <code>fetch()</code> directo a <code>http://localhost:8001/chat</code> (configurable vía la constante <code>API_BASE_URL</code>). Sin ningún framework de por medio — el navegador le habla al backend por HTTP normal.</li>
-<li><strong>Servido por:</strong> un contenedor nginx (<code>frontend/Dockerfile</code>) que solo entrega los archivos estáticos — no hay lógica de servidor del lado del frontend.</li>
+<li><strong>No framework</strong> (React, Vue, and Angular intentionally excluded) — uses plain HTML, CSS, and JavaScript to maintain full control over the design (based on the gov.co style) and avoid adding an extra learning curve for the team.</li>
+<li><strong><code>index.html</code></strong> contains: the main menu (gov.co header + Marinilla Mayor's Office coat of arms), the characterization questionnaire (US-02), the scrollable chat area, and the question input field with a microphone button. The microphone button implements audio capture, which is sent to the backend endpoint.</li>
+<li><strong>Characterization (US-02):</strong> a JavaScript-based question flow that calculates a profile (P0 to P3) and saves it to <code>localStorage</code>. The chat remains hidden until the user completes the questionnaire or explicitly skips it.</li>
+<li><strong>Chat:</strong> each user and agent message is added as a bubble to the <code>#chat-messages</code> container (with automatic scrolling to the latest message). It validates that the question is not empty before sending.</li>
+<li><strong>Backend connection:</strong> direct <code>fetch()</code> call to <code>http://localhost:8001/chat</code> (configurable via the <code>API_BASE_URL</code> constant). No intermediate framework—the browser communicates with the backend via standard HTTP.</li>
+<li><strong>Served by:</strong> an Nginx container (<code>frontend/Dockerfile</code>) that serves only static files—there is no server-side logic on the frontend.</li>
 </ul>
 <h2>Backend</h2>
 <ul>
-<li><strong>Framework:</strong> FastAPI, elegido sobre Flask por su soporte nativo de async — relevante porque las llamadas al LLM tardan varios segundos, y FastAPI puede seguir atendiendo otras peticiones mientras tanto.</li>
-<li><strong>Estructura del paquete <code>agente_sigem/</code>:</strong>
+<li><strong>Framework:</strong> FastAPI, chosen over Flask for its native async support—relevant because LLM calls take several seconds, and FastAPI can continue handling other requests in the meantime.</li>
+<li><strong>Structure of the <code>agente_sigem/</code> package:</strong>
 <ul>
-<li><code>config.py</code> — variables de entorno (modelos, conexión a Chroma, API keys). Todo configurable sin tocar código.</li>
-<li><code>agent.py</code> — define la tool <code>buscar_en_sigem</code> (retriever sobre Chroma) y el grafo de LangGraph (nodo <code>asistente</code> ↔ nodo <code>tools</code>, con memoria vía <code>MemorySaver</code>).</li>
-<li><code>api.py</code> — expone <code>/health</code>, <code>/chat</code>, <code>/chat-voz</code> y <code>/historial</code>. El segundo recibe <code>{ mensaje, thread_id }</code>, invoca el grafo, devuelve <code>{ respuesta, thread_id, pasos, tiempo_ms }</code> y guarda la respuesta con el thread_id para la persistencia. El tercero hace lo mismo, solo que recibe un archivo de audio que se transforma con el modelo stt de Gemini, responde con el grafo y guarda para persistencia. El cuarto busca el contenido de un thread_id para darle contexto al agente con una conversación ya iniciada.</li>
-<li><code>audio.py</code> — Manejo y transformacion tts y stt, usnado los modelos de Gemini con el mismo google-api-key que usamos para los embeddings.</li>
-<li><code>db.py</code> — Define la estructura de la base de datos para Postgres, para definir los atributos a guardar, y las consultas como guardar un nuevo mensaje, y conseguir el historial si existe de un thread_id</li>
-<li><code>storage.py</code> — Se encarga de guardar tanto los mensajes entre el agente y el usuario para asegurar persistencia en Postgres, y opcionalmente guardar archivos de audio, si se usó, en un bucket conectado de s3 en aws.</li>
+<li><code>config.py</code> — Environment variables (models, Chroma connection, API keys). Everything is configurable without modifying code.</li>
+<li><code>agent.py</code> — Defines the <code>buscar_en_sigem</code> tool (a retriever over Chroma) and the LangGraph graph (<code>assistant</code> node ↔ <code>tools</code> node, with memory via <code>MemorySaver</code>).</li>
+<li><code>api.py</code> — Exposes <code>/health</code>, <code>/chat</code>, <code>/chat-voz</code>, and <code>/historial</code>. The second endpoint receives <code>{ message, thread_id }</code>, invokes the graph, returns <code>{ response, thread_id, steps, time_ms }</code>, and saves the response associated with the <code>thread_id</code> for persistence. The third does the same but receives an audio file—which is converted using Gemini's STT model—before generating a response via the graph and saving it. The fourth retrieves the content for a given <code>thread_id</code> to provide context to the agent regarding an ongoing conversation.</li>
+<li><code>audio.py</code> — Handles TTS and STT processing and conversion, using Gemini models with the same Google API key used for embeddings.</li>
+<li><code>db.py</code> — Defines the PostgreSQL database structure (attributes to be stored) and queries for operations such as saving a new message and retrieving existing history for a <code>thread_id</code>.</li>
+<li><code>storage.py</code> — Manages the storage of messages exchanged between the agent and the user to ensure persistence in PostgreSQL, and optionally saves audio files (if used) to a connected AWS S3 bucket.</li>
 </ul>
 </li>
-<li><strong>Orquestación del agente:</strong> LangGraph, elegido sobre LangChain solo.</li>
-<li><strong>Patrón del agente:</strong> "router con herramientas" — una sola llamada al LLM decide si la pregunta es ambigua (pide aclaración) o cuál herramienta de búsqueda usar, sin necesidad de un agente autónomo complejo.</li>
+<li><strong>Agent orchestration:</strong> LangGraph, chosen over LangChain alone.</li>
+<li><strong>Agent pattern:</strong> "Router with tools" — a single LLM call decides whether the question is ambiguous (requesting clarification) or which search tool to use, without the need for a complex autonomous agent.</li>
 </ul>
-<h3>Modelos usados (y por qué están mezclados)</h3>
+<h3>Models used</h3>
 
-Función | Modelo/proveedor | Por qué
+Function | Model/Provider | Reason
 -- | -- | --
-Chat (genera la respuesta final) | Ollama, local | Gratis — no requiere API key ni consume presupuesto por cada mensaje, que es el costo más alto de una conversación.
-Embeddings (indexar y buscar en SIGEM) | Gemini (gemini-embedding-001) | Hace los embeddings, y usando el mismo el agente lo usa como retriever para hacer la busqueda semántica.
-TTS | Gemini | Ya que usamos embeddings con el google api key que tenemos, aprovechamos esto también.
-STT | Gemini | Misma razón de TTS.
+Chat (generates the final response) | Ollama, local | Free — requires no API key and consumes no budget per message, which is the highest cost in a conversation.
+Embeddings (indexing and searching SIGEM) | Gemini (gemini-embedding-001) | Generates embeddings; the agent also uses this same model as a retriever to perform semantic searches.
+TTS | Gemini | Since we are already using embeddings with our existing Google API key, we leverage this for TTS as well.
+STT | Gemini | Same reason as TTS.
 
 
-<p>No hay ningún problema técnico en mezclar proveedores entre LLM y embeddings — son dos herramientas independientes; la única regla real es que el modelo de embeddings sea el mismo al indexar y al consultar.</p>
-<h2>Base vectorial (Chroma)</h2>
+<p>There are no technical issues with mixing providers for LLMs and embeddings—they are two independent tools; the only real rule is that the embedding model used for indexing must be the same as the one used for querying.</p>
+<h2>Vector database (Chroma)</h2>
 <ul>
-<li>Este backend no hace ingesta, solo consulta, dado que la información debe ser únicamente la existente en el SIGEM.</li>
+<li>This backend handles querying only, not ingestion, since the information must come exclusively from the existing SIGEM data.</li>
 </ul>
 <h2>Docker</h2>
 <ul>
-<li><strong>Tres contenedores</strong> (no uno solo sirviendo ambas cosas), porque el frontend ya estaba construido asumiendo un origen aparte (CORS abierto en <code>api.py</code>, <code>fetch</code> a una URL absoluta) — esta arquitectura no requirió cambiar nada de lo ya construido.</li>
-<li><code>backend/Dockerfile</code>: imagen basada en <code>python:3.14-slim</code> + <code>uv</code> para las dependencias, expone el puerto 8001, corre <code>uvicorn agente_sigem.api:app</code> y tiene una variable interna para conseguir Ollama por docker también..</li>
-<li><code>frontend/Dockerfile</code>: imagen <code>nginx:alpine</code>, sirve <code>index.html</code> y <code>assets/</code> como archivos estáticos, expone el puerto 80 (mapeado a 8080 en el host).</li>
-<li><code>Postgres</code>: Una imagen de Postgres con un volumen integrado para persistir las sesiones, guardar nuevas y buscar los historiales para que el contexto del agente siempre se llene.</li>
-<li><code>docker-compose.yml</code> en la raíz orquesta los 3 servicios. El frontend le sigue hablando al backend por <code>localhost:8001</code> (no por el nombre interno <code>backend</code>), porque quien hace el <code>fetch</code> es el navegador del usuario, no un contenedor.</li>
-<li><code>.env</code> vive dentro de <code>backend/</code> (no en la raíz), porque es ahí donde <code>docker-compose.yml</code> lo busca (<code>env_file: ./backend/.env</code>), y está en <code>.gitignore</code> para no subir la API key de Gemini a GitHub.</li>
+<li><strong>Three containers</strong> (rather than a single one serving both functions), because the frontend was already built assuming a separate origin (CORS enabled in <code>api.py</code>, <code>fetch</code> calls using an absolute URL)—this architecture required no changes to the existing code.</li>
+<li><code>backend/Dockerfile</code>: image based on <code>python:3.14-slim</code> + <code>uv</code> for dependencies; exposes port 8001, runs <code>uvicorn agente_sigem.api:app</code>, and includes an internal variable to access Ollama via Docker as well.</li>
+<li><code>frontend/Dockerfile</code>: <code>nginx:alpine</code> image; serves <code>index.html</code> and <code>assets/</code> as static files; exposes port 80 (mapped to 8080 on the host).</li>
+<li><code>Postgres</code>: A Postgres image with an integrated volume to persist sessions, save new ones, and retrieve histories so the agent's context is always populated.</li>
+<li><code>docker-compose.yml</code> at the root orchestrates the three services.</li>
+</ul> The frontend still communicates with the backend via <code>localhost:8001</code> (not the internal name <code>backend</code>), because the <code>fetch</code> request is made by the user's browser, not a container.</li>
+<li>The <code>.env</code> file resides inside <code>backend/</code> (not at the root), because that is where <code>docker-compose.yml</code> looks for it (<code>env_file: ./backend/.env</code>), and it is included in <code>.gitignore</code> to prevent uploading the Gemini API key to GitHub.</li>
 </ul>
-<h2>Pendientes conocidos</h2>
+<h2>Known pending items</h2>
 <ul>
-</ul></body></html><!--EndFragment-->
-</body>
-</html>
+</ul>
