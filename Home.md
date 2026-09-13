@@ -11,7 +11,6 @@ This Wiki documents the context, technical decisions, and team conventions. The 
 - [[Scope]]
 - [[Epics]]
 - [[Sprint goals]]
-- [[Technical Architecture]]
 - [[User Profiles]]
 - [[Team Conventions]]
 - [[Open Questions]]
