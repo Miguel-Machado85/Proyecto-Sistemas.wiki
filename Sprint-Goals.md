@@ -18,12 +18,6 @@
 
 ---
 
-## Sprint 4 — Refinement and Deployment
-
-**Sprint Goal:** Connect the frontend and backend end-to-end, and ensure the entire project runs reproducibly using Docker.
-
----
-
-## Sprint 5 — Voice Input and Response Improvement
+## Sprint 4 — Voice Input and Response Improvement
 
 **Sprint Goal:** Enable voice input and voice output for the user; research how to integrate user profiling data into the agent's context; and improve the quality of the agent's responses.
