@@ -1,29 +1,29 @@
-# Sprint Goals — Asistente Conversacional SIGEM
+# Sprint Goals — SIGEM Conversational Assistant
 
-## Sprint 1 — Planeación y backlog
+## Sprint 1 — Planning and Backlog
 
-**Sprint Goal:** Tener el backlog completo del proyecto refinado — épicas, historias, criterios de aceptación y tasks técnicas — listo para empezar a desarrollar.
-
----
-
-## Sprint 2 — Frontend y caracterización
-
-**Sprint Goal:** Tener la interfaz del menú principal construida y funcional en cuanto a caracterización del usuario, aunque todavía sin conexión al backend. Investigar e implementar una encuesta sobre tipos de caracterización para guardar el perfil del usuario.
+**Sprint Goal:** Have the complete project backlog refined—epics, user stories, acceptance criteria, and technical tasks—ready for development to begin.
 
 ---
 
-## Sprint 3 — Versión inicial del agente
+## Sprint 2 — Frontend and User Profiling
 
-**Sprint Goal:** Tener una primera versión end-to-end funcionando: el agente responde una pregunta usando LangGraph, expuesto por un API, aunque todavía sin pulir. Conectar el agente al front existente y habilitar el cuadro de texto para que un usuario interactue con el, aun sin tener en cuenta los perfiles de caracterización.
-
----
-
-## Sprint 4 — Refinamiento y despliegue
-
-**Sprint Goal:** Conectar frontend y backend de punta a punta, y dejar todo el proyecto corriendo de forma reproducible con Docker.
+**Sprint Goal:** Build and implement a functional main menu interface for user profiling (characterization), even without a backend connection yet. Research and implement a survey regarding profiling categories to save the user profile.
 
 ---
 
-## Sprint 5 — Entrada por voz y mejora de respuestas
+## Sprint 3 — Initial Agent Version
 
-**Sprint Goal:** Habilitar que el usuario pueda preguntar por voz, recibir respuesta por voz, investigar sobre como unir la investigación sobre perfiles de caracterización al contexto del agente, y mejorar la calidad de las respuestas del agente.
+**Sprint Goal:** Have a working end-to-end version: the agent answers a question using LangGraph via an API, though not yet polished. Connect the agent to the existing frontend and enable the text input box for user interaction, without yet incorporating user profiles.
+
+---
+
+## Sprint 4 — Refinement and Deployment
+
+**Sprint Goal:** Connect the frontend and backend end-to-end, and ensure the entire project runs reproducibly using Docker.
+
+---
+
+## Sprint 5 — Voice Input and Response Improvement
+
+**Sprint Goal:** Enable voice input and voice output for the user; research how to integrate user profiling data into the agent's context; and improve the quality of the agent's responses.
