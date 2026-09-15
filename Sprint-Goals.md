@@ -21,3 +21,9 @@
 ## Sprint 4 — Voice Input and Response Improvement
 
 **Sprint Goal:** Enable voice input and voice output for the user; research how to integrate user profiling data into the agent's context; and improve the quality of the agent's responses.
+
+---
+
+## Sprint 5 — Profile change and agent quality changes
+
+**Sprint Goal:** Implement profile switching for the user's subsequent questions and apply various changes to the agent—such as default responses for cases where the document is not found or the answer or audio lacks sufficient depth—along with a monitoring system to improve the experience for both us and the user.
