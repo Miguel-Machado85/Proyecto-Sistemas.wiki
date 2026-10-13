@@ -27,3 +27,6 @@
 ## Sprint 5 — Profile change and agent quality changes
 
 **Sprint Goal:** Implement profile switching for the user's subsequent questions and apply various changes to the agent—such as default responses for cases where the document is not found or the answer or audio lacks sufficient depth—along with a monitoring system to improve the experience for both us and the user.
+
+## Sprint 6 - Adding documents and Agent re-indexing
+**Sprint Goal:** Implement the agent re-indexing system, in order for the assigned workers in Marinilla to add and update decrees, documents and norms, and re-train the agent embeddings so it offers the updated data.
