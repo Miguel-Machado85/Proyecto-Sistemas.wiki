@@ -3,12 +3,10 @@
 
 Question | Person Responsible | Status | Decision Made
 -- | -- | -- | --
-Which LLM/embeddings provider will be used (considering cost and municipal data privacy)? | Daniel Fernández | Open | For now, Gemini for embeddings, and a local Ollama model for the llm, because we have a Gemini license, and an Ollama model is cheaper as an llm.
-Which speech-to-text/text-to-speech service will be integrated, and does it support regional Spanish well? | — | Open | —
-Who will have repository administrator permissions: a single role or multiple roles (by department)? | Team, talks with Marinilla | Open | —
-How will it be ensured that legal content remains up-to-date if SIGEM is not updated on time? | — | Open | —
-Must the platform operate 100% online, or is an offline contingency mode required? | — | Open | —
-Exactly which user profiles will be defined (how many and based on what criteria)? | Maria Camila Botero | Open | Information about characterization profiles offered in the "User Profiles" section in the wiki.
+Which LLM/embeddings provider will be used (considering cost and municipal data privacy)? | Daniel Fernández | Closed | Originally, we used Gemini for the embedding model (gemini-embedding-2) and a local Ollama model for the LLM. Now, with the multi-agent approach, the local model was not enough, so we decided to migrate everything to Gemini models. We still use the embedding model, but now, the Investigator and Writer node use the Gemini 3.5-flash, and the validator and evaluator the flash-lite. Note that Investigator and Writer are tested with flash-lite as well, as the flash model has very few free calls per day.
+Which speech-to-text/text-to-speech service will be integrated? | Miguel Machado | Closed | We also use models from the Gemini family for STT/TTS, being gemini-3.5-transcribe and gemini-3.1-flash-tts-preview, respectively.
+Who will have repository administrator permissions: a single role or multiple roles (by department)? | Team, talks with Marinilla | Closed | It was decided that, for the MVP, we have one role, and any user with that role and that passes the login can index new documents to the agent.
+Exactly which user profiles will be defined (how many and based on what criteria)? | Maria Camila Botero | Closed | Information about characterization profiles offered in the "User Profiles" section in the wiki.
 
 
 </body>

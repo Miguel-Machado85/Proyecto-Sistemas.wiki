@@ -15,6 +15,7 @@ EP04 | Institutional processes and document queries | Explain procedures and pro
 EP05 | Regulatory queries | Explain regulations, laws, or clauses using exclusively the SIGEM repository.
 EP06 | Agent edge case handling | Manage ambiguous questions and content not found in the repository, applicable across EP04 and EP05.
 EP07 | SIGEM repository administration and updates | Allow the administrator to upload/update content and enable the agent to automatically re-index with the new information.
+EP08 | Agent logging and evaluation | Implement technologies to allow the team to visualize and understand the agent's performance.
 
 
 <blockquote>

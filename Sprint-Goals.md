@@ -30,3 +30,6 @@
 
 ## Sprint 6 - Adding documents and Agent re-indexing
 **Sprint Goal:** Implement the agent re-indexing system, in order for the assigned workers in Marinilla to add and update decrees, documents and norms, and re-train the agent embeddings so it offers the updated data.
+
+## Sprint 7 - Document download and Admin panel login
+**Sprint Goal:** Implement agent document retrieval and allowing the user to download it in order to use it as proof, or fill it out as a form. Additionally, implement a secure login to the admin panel to secure the document-indexing capabilities only to those with the needed credentials.
