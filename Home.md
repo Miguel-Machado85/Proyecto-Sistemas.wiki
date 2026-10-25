@@ -14,6 +14,7 @@ This Wiki documents the context, technical decisions, and team conventions. The 
 - [[User Profiles]]
 - [[Team Conventions]]
 - [[Open Questions]]
+- [[Definition of Done]]
 
 ---
 
