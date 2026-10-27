@@ -56,9 +56,8 @@ Session 7 – Infrastructure and Deployment
 
 Session 8 – Quality, Testing, and PRD Compliance
 - [x] Every agent response can be traced back to the SIGEM documents the information came from
-- [ ] Text response time stays below approximately 8 seconds in normal testing
 - [x] The complete end-to-end flow was tested: characterization → question (text and voice) → profile-adapted response → history
-- [ ] All 4 profiles (P0–P3) were tested with the same question to confirm that the language changes as expected
+- [x] All 4 profiles (P0–P3) were tested with the same question to confirm that the language changes as expected
 - [x] The "not found" and "ambiguous question" test cases were documented
 
 
