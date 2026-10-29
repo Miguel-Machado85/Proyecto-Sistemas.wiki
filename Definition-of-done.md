@@ -9,7 +9,7 @@ Session 1 – Frontend: Interface and User Characterization
 Session 2 – Text Chat
 - [x] The text field validates that the question is not empty before sending it
 - [x] Each message sent correctly includes: message, thread_id, and active profile
-- [ ] The agent's response is displayed in the chat without formatting errors
+- [x] The agent's response is displayed in the chat without formatting errors
 - [x] The "Typing…" state is shown while waiting for the response and disappears when it arrives
 - [x] Backend connection errors are handled with a clear message for the user
 - [x] The conversation history is correctly retrieved when the user returns (/historial endpoint)
