@@ -22,6 +22,10 @@ This Wiki documents the context, technical decisions, and team conventions. The 
 
 > Describes the `feature-Sprint7` branch: the multi-agent system (PR #94), the admin document upload (PR #95) and document delivery with Google Drive and Chroma as a separate service (PR #96).
 
+## Introductory poster
+
+![Poster](images/poster.jpeg)
+
 ## Summary
 
 SIGEM answers questions about Marinilla's regulations: the decrees, resolutions, agreements, laws and forms in the SIGEM repository (71 indexed PDFs). Citizens and municipal staff can ask by text or by voice. Every answer is adapted to the user's profile (P0 to P3) and cites the document and page it comes from. When the user asks for a document itself ("send me Decree 83 of 2018", "I need the PDF"), the agent also delivers the original file as a download button.
