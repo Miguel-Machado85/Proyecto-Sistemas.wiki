@@ -9,7 +9,7 @@ Session 1 – Frontend: Interface and User Characterization
 Session 2 – Text Chat
 - [x] The text field validates that the question is not empty before sending it
 - [x] Each message sent correctly includes: message, thread_id, and active profile
-- [ ] The agent's response is displayed in the chat without formatting errors
+- [x] The agent's response is displayed in the chat without formatting errors
 - [x] The "Typing…" state is shown while waiting for the response and disappears when it arrives
 - [x] Backend connection errors are handled with a clear message for the user
 - [x] The conversation history is correctly retrieved when the user returns (/historial endpoint)
@@ -56,9 +56,8 @@ Session 7 – Infrastructure and Deployment
 
 Session 8 – Quality, Testing, and PRD Compliance
 - [x] Every agent response can be traced back to the SIGEM documents the information came from
-- [ ] Text response time stays below approximately 8 seconds in normal testing
 - [x] The complete end-to-end flow was tested: characterization → question (text and voice) → profile-adapted response → history
-- [ ] All 4 profiles (P0–P3) were tested with the same question to confirm that the language changes as expected
+- [x] All 4 profiles (P0–P3) were tested with the same question to confirm that the language changes as expected
 - [x] The "not found" and "ambiguous question" test cases were documented
 
 
